@@ -1,0 +1,61 @@
+{
+  "features": [
+    "Na",
+    "K",
+    "Mg",
+    "Ca",
+    "Cl",
+    "HCO3"
+  ],
+  "target": "SO4 (mg/L)",
+  "input": "water.csv",
+  "training_rows": 280,
+  "holdout_rows": 80,
+  "n_blocks": 36,
+  "holdout_blocks": 8,
+  "block_size_degrees": 0.5,
+  "seed": 42,
+  "n_trials": 1,
+  "cv_folds": 5,
+  "selection_metric": "mean fold RMSE in mg/L",
+  "best_trial": 1,
+  "best_parameters": {
+    "n_estimators": 500,
+    "learning_rate": 0.05,
+    "max_depth": 5,
+    "min_child_weight": 3,
+    "subsample": 0.9,
+    "colsample_bytree": 1.0,
+    "reg_alpha": 0.0,
+    "reg_lambda": 3.0,
+    "gamma": 0.0
+  },
+  "mean_cv_metrics": {
+    "mean_RMSE_mg_L": 106.90806178936955,
+    "mean_MAE_mg_L": 47.745959462092586,
+    "mean_R2": 0.85493281358912,
+    "mean_RMSLE": 0.49391422686355213,
+    "sd_RMSE_mg_L": 35.96562039732105,
+    "sd_MAE_mg_L": 9.881760186595528,
+    "sd_R2": 0.046391649457537466,
+    "sd_RMSLE": 0.13643447964694919
+  },
+  "holdout_metrics": {
+    "RMSE_mg_L": 61.16315802122119,
+    "MAE_mg_L": 34.05894621315718,
+    "R2": 0.9228497694120207,
+    "RMSLE": 0.6153922428084674
+  },
+  "xgboost_version": "3.4.1",
+  "sklearn_version": "1.9.1",
+  "target_transform": "none; predictions clipped at zero",
+  "excluded": [
+    "pH",
+    "TDSc",
+    "SO4-derived variables",
+    "CBE",
+    "coordinates as predictors",
+    "sparse trace/minor constituents"
+  ],
+  "caution": "CBE filtering conditions the target on predictor ions. Performance applies to CBE-passed data, not independent AMD source identification. Spatial blocks have no buffer."
+}
