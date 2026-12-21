@@ -116,4 +116,41 @@ def run(path, model_path, inventory, radius, out):
      plt.close(fig)
     draw(False)
     draw(True)
+    compare_radii(table, out)
+
+
+def compare_radii(table, out):
+    """Contrast the 5 and 20 km screens, giving each site ID equal weight."""
+    column = "site_balanced_mean_abs_SHAP"
+    values = table.pivot(index=["radius_km", "ion"], columns="group", values=column)
+    gap = (values["near"] - values["outside"]).unstack("radius_km")
+    if not {5, 20}.issubset(gap.columns) or gap[[5, 20]].isna().any().any():
+        return
+    gap = gap.loc[["Na", "Cl", "Mg", "Ca", "HCO3", "K"]]
+    gap.to_csv(out / "site_balanced_gaps.csv")
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    fig.subplots_adjust(left=.12, right=.96, top=.77, bottom=.21)
+    fig.text(.055, .91, "How the mine radius changes the comparison",
+             fontsize=18, weight="bold", color="#102d44")
+    fig.text(.055, .842, "Mean absolute SHAP inside minus outside the radius, with equal weight per site",
+             fontsize=11, color="#405970")
+    y = np.arange(len(gap))[::-1]
+    ax.axvline(0, color="#577081", lw=1)
+    ax.hlines(y, gap[5], gap[20], color="#c1cdd7", lw=2.5)
+    for radius, color, marker, offset in [(5, "#a85616", "s", 9), (20, "#086b82", "o", -15)]:
+        ax.scatter(gap[radius], y, s=62, marker=marker, c=color, zorder=3, label=f"{radius} km")
+        for v, row in zip(gap[radius], y):
+            ax.annotate(f"{v:+.1f}", (v, row), xytext=(0, offset), textcoords="offset points",
+                        color=color, ha="center", fontsize=9, weight="bold")
+    ax.set_yticks(y, ["Na", "Cl", "Mg", "Ca", "HCO₃", "K"])
+    ax.set_ylim(-.55, 5.55)
+    ax.margins(x=.06)
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, pad=7)
+    ax.grid(axis="x", color="#e1e9ed")
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Difference in contribution magnitude (mg/L of sulfate)", labelpad=9)
+    fig.legend(loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(.5, .002))
+    fig.savefig(out / "radius.png", dpi=170)
+    plt.close(fig)
 

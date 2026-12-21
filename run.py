@@ -56,7 +56,7 @@ def main():
     mode.add_argument("--demo", action="store_true")
     mode.add_argument("--water", type=Path)
     parser.add_argument("--mines", type=Path, help="Optional point inventory CSV")
-    parser.add_argument("--radius", type=float, default=5, help="Distance in km")
+    parser.add_argument("--radius", type=float, default=20, help="Mine proximity radius in km (default 20)")
     parser.add_argument("--trials", type=int, help="Defaults to 24 for real data, 1 for demo")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()

@@ -1,12 +1,12 @@
 # NSW groundwater · Sulfate prediction
-The potential extraction of octathiocane $`\mathrm{S_8}`$, a commercially valuable compound that Acid Mine Drainage (AMD) can be assessed by predicting sulphate levels in an AMD water quality dataset (Hasrod et al. 2024). 
-In this project derived, the possible predictors are stretched even further (no Total Dissolved Solids, and only six common dissolved ions that were almost ubiquitous in the public NSW water quality dataset to predict sulfate at groundwater sites the model has never seen? This scikit-learn (PCA), XGBoost and SHAP project tests that question across New South Wales, then uses SHAP (beeswarm plots) to evaluate in an auditable way which factors might control sulphate levels, in mine site-adjacent areas (thus affacted by AMD possibly) vs non-mine site locations to act as a check and highlight possible differences in which elements might predict sulphate level.
+
+Can six common dissolved ions predict sulfate at groundwater sites the model has never seen? This Python project tests that question across New South Wales, then uses SHAP to explore how the predictions vary with distance to mapped mines.
 
 **23,946 samples · 7,418 site IDs · 292 spatial blocks · 1970–2014**
 
-![Side-by-side SHAP beeswarms for samples within and beyond 5 km of selected mine points](docs/shap.png)
+![Side-by-side SHAP beeswarms for samples within and beyond 20 km of selected mine points](docs/shap.png)
 
-The model uses Na+, K+, Mg+, Ca+, Cl- and HCO3-. Each datapoint for each individual ion shows how one ion affected a specicif sample’s prediction above or below the model baseline. Both panels use the same fitted model and colour limits. Distance from the mine site only determines which panel a sample appears in.
+The model uses sodium, potassium, magnesium, calcium, chloride and bicarbonate. Each dot shows how one ion moved a sample’s prediction above or below the model baseline. Both panels use the same fitted model and colour limits. Distance only determines which panel a sample appears in.
 
 ## Try it locally
 
@@ -47,16 +47,20 @@ XGBoost reduced large errors on the held-out blocks. A simple estimate from the 
 
 ## What changes near mines?
 
-At a 5 km cutoff, 228 observations from 152 site IDs fell near a listed mine. The other 23,718 observations came from 7,266 site IDs. The mean absolute bicarbonate contribution was 30.4 mg/L near mines and 14.5 mg/L farther away. Giving each site equal weight narrowed the difference to 27.1 versus 16.9 mg/L.
+The default 20 km screen puts 3,779 samples from 1,328 site IDs inside the radius and 20,167 samples from 6,090 IDs outside. Every sample keeps its original sulfate prediction and SHAP contributions when the cutoff changes.
 
-The mine list covers 113 selected points. Some samples predate mining and some mines are missing. The groups describe geographic proximity only. The comparison cannot identify acid mine drainage or establish a mining effect. [Explore the 2, 5, 10 and 20 km sensitivity results](docs/sensitivity.csv).
+![Difference in average SHAP magnitude between groups at two radii](docs/radius.png)
+
+Sodium and chloride show larger differences at 20 km. Bicarbonate changes direction. At 5 km its average absolute contribution was 10.3 mg/L higher inside the radius when each site had equal weight. At 20 km it was 2.4 mg/L lower. The added 5–20 km band contains 3,551 samples. Their median measured sulfate was 24.98 mg/L, the same as the group beyond 20 km.
+
+The inventory covers 113 selected points. Some samples predate mining and some mines are missing. A circle can cross catchment boundaries and include disconnected aquifers. The comparison measures proximity only. Determining whether mine drainage reaches a bore would require groundwater flow and aquifer data. [Compare the 2, 5, 10 and 20 km screens](docs/sensitivity.csv).
 
 ## Run your own analysis
 
 Prepare the [input CSVs](data/README.md). The analysis starts after PHREEQC charge-balance screening.
 
 ```sh
-python run.py --water data/water.csv --mines data/mines.csv --radius 5 --trials 24 --jobs 4
+python run.py --water data/water.csv --mines data/mines.csv --radius 20 --trials 24 --jobs 4
 ```
 
 Omit `--mines` to run PCA and validation alone. Each run writes to the same `outputs/analysis/` subfolders. Save previous outputs elsewhere before rerunning. Skipping the mine step leaves any previous SHAP files in place.

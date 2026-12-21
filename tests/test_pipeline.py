@@ -47,6 +47,8 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(audit.groupby(key).cv_fold.nunique().max(), 1)
         shap = pd.read_csv(root / "shap/observations_SHAP.csv")
         self.assertEqual(len(shap), 360)
+        np.testing.assert_array_equal(shap.proximity.eq("near"), shap.distance_km.le(20))
+        self.assertTrue(shap.distance_km.between(5, 20, inclusive="right").any())
         self.assertEqual(set(shap.proximity), {"near", "outside"})
         raw = shap.filter(regex="^SHAP_").sum(axis=1) + shap.baseline
         np.testing.assert_allclose(raw, shap.raw_prediction, atol=.02, rtol=1e-5)
