@@ -1,12 +1,12 @@
 # NSW groundwater · Sulfate prediction
-
-Can six common dissolved ions predict sulfate at groundwater sites the model has never seen? This Python project tests that question across New South Wales, then uses SHAP to explore how the predictions vary with distance to mapped mines.
+The potential extraction of octathiocane (S8), a commercially valuable compound that Acid Mine Drainage (AMD) can be assessed by predicting sulphate levels in an AMD water quality dataset (Hasrod et al. 2024). 
+In this project derived, the possible predictors are stretched even further (no Total Dissolved Solids, and only six common dissolved ions that were almost ubiquitous in the public NSW water quality dataset to predict sulfate at groundwater sites the model has never seen? This scikit-learn (PCA), XGBoost and SHAP project tests that question across New South Wales, then uses SHAP (beeswarm plots) to evaluate in an auditable way which factors might control sulphate levels, in mine site-adjacent areas (thus affacted by AMD possibly) vs non-mine site locations to act as a check and highlight possible differences in which elements might predict sulphate level.
 
 **23,946 samples · 7,418 site IDs · 292 spatial blocks · 1970–2014**
 
 ![Side-by-side SHAP beeswarms for samples within and beyond 5 km of selected mine points](docs/shap.png)
 
-The model uses sodium, potassium, magnesium, calcium, chloride and bicarbonate. Each dot shows how one ion moved a sample’s prediction above or below the model baseline. Both panels use the same fitted model and colour limits. Distance only determines which panel a sample appears in.
+The model uses Na+, K+, Mg+, Ca+, Cl- and HCO3-. Each datapoint for each individual ion shows how one ion affected a specicif sample’s prediction above or below the model baseline. Both panels use the same fitted model and colour limits. Distance from the mine site only determines which panel a sample appears in.
 
 ## Try it locally
 
