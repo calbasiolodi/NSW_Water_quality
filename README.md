@@ -6,7 +6,7 @@ Can six common dissolved ions predict sulfate at groundwater sites the model has
 
 ![Side-by-side SHAP beeswarms for samples within and beyond 20 km of selected mine points](docs/shap.png)
 
-The model uses sodium, potassium, magnesium, calcium, chloride and bicarbonate. Each dot shows how one ion moved a sample’s prediction above or below the model baseline. Both panels use the same fitted model and colour limits. Distance only determines which panel a sample appears in.
+The model uses Na<sup>+</sup>, K<sup>+</sup>, Mg<sup>2+</sup>, Ca<sup>2+</sup>, Cl<sup>−</sup> and HCO<sub>3</sub><sup>−</sup>. Each dot shows how one ion moved a sample’s prediction above or below the model baseline. Both panels use the same fitted model and colour limits. Distance only determines which panel a sample appears in.
 
 ## Try it locally
 
@@ -51,7 +51,7 @@ The default 20 km screen puts 3,779 samples from 1,328 site IDs inside the radiu
 
 ![Difference in average SHAP magnitude between groups at two radii](docs/radius.png)
 
-Sodium and chloride show larger differences at 20 km. Bicarbonate changes direction. At 5 km its average absolute contribution was 10.3 mg/L higher inside the radius when each site had equal weight. At 20 km it was 2.4 mg/L lower. The added 5–20 km band contains 3,551 samples. Their median measured sulfate was 24.98 mg/L, the same as the group beyond 20 km.
+Na<sup>+</sup> and Cl<sup>−</sup> show larger differences at 20 km. HCO<sub>3</sub><sup>−</sup> changes direction. At 5 km its average absolute contribution was 10.3 mg/L higher inside the radius when each site had equal weight. At 20 km it was 2.4 mg/L lower. The added 5–20 km band contains 3,551 samples. Their median measured sulfate was 24.98 mg/L, the same as the group beyond 20 km.
 
 The inventory covers 113 selected points. Some samples predate mining and some mines are missing. A circle can cross catchment boundaries and include disconnected aquifers. The comparison measures proximity only. Determining whether mine drainage reaches a bore would require groundwater flow and aquifer data. [Compare the 2, 5, 10 and 20 km screens](docs/sensitivity.csv).
 
