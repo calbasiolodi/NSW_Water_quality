@@ -27,7 +27,7 @@ python run.py --demo
 python -m unittest discover -s tests -v
 ```
 
-The demo generates 360 synthetic observations, runs one XGBoost configuration across five folds and writes charts, trained models and CSVs to `outputs/demo/`. Open `shap/NSW_mine_proximity_SHAP.png` there to see the comparison. Demo results are fictional. The figures in this README come from the NSW analysis.
+The demo generates 360 synthetic observations, runs one XGBoost configuration across five folds (CV5) and writes charts, trained models and CSVs to `outputs/demo/`. Open `shap/NSW_mine_proximity_SHAP.png` there to see the comparison. Demo results are fictional. The figures in this README come from the NSW analysis.
 
 <!-- ## How the model perfoms -->
 
@@ -52,9 +52,10 @@ The set up 20 km screen puts 3,779 samples from 1,328 site IDs (NSW data) inside
 
 ![Difference in average SHAP magnitude between groups at two radii](docs/radius.png)
 
-Sodium and chloride show larger differences at 20 km. Bicarbonate changes direction. At 5 km its average absolute contribution was 10.3 mg/L higher inside the radius when each site had equal weight. At 20 km it was 2.4 mg/L lower. The added 5–20 km band contains 3,551 samples. Their median measured sulfate was 24.98 mg/L, the same as the group beyond 20 km.
+Na<sup>+</sup> and Cl<sup>−</sup> show significant differences at 20 km suggesting factors that might be due to lithology and mine activity freeing up these elements from waste rock.  HCO<sub>3</sub><sup>−</sup> conversely changes direction. At 5 km its average absolute contribution was 10.3 mg/L higher inside the radius when each site had equal weight. At 20 km it was 2.4 mg/L lower. The added 5–20 km band contains 3,551 samples. Their median measured sulfate was 24.98 mg/L, the same as the group beyond 20 km.
 
-The inventory covers 113 selected points. Some samples predate mining and some mines are missing. A circle can cross catchment boundaries and include disconnected aquifers. The comparison measures proximity only. Determining whether mine drainage reaches a bore would require groundwater flow and aquifer data. [Compare the 2, 5, 10 and 20 km screens](docs/sensitivity.csv).
+The inventory covers 113 selected points. Some samples might predate mining, other originate after mine closure, and some mines are missing. A circle can cross catchment boundaries and include disconnected aquifers. The comparison measures proximity only. Determining whether mine drainage reaches a bore would require groundwater flow and aquifer data. [Compare the 2, 5, 10 and 20 km screens](docs/sensitivity.csv).
+Breaking down by mine activity status would produce a too limited dataset to use CV5.
 
 ## Run your own analysis
 
