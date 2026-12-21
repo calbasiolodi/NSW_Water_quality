@@ -1,5 +1,5 @@
 # NSW groundwater · Sulfate prediction
-The potential extraction of octathiocane (S8), a commercially valuable compound that Acid Mine Drainage (AMD) can be assessed by predicting sulphate levels in an AMD water quality dataset (Hasrod et al. 2024). 
+The potential extraction of octathiocane $`\mathrm{S8}`$, a commercially valuable compound that Acid Mine Drainage (AMD) can be assessed by predicting sulphate levels in an AMD water quality dataset (Hasrod et al. 2024). 
 In this project derived, the possible predictors are stretched even further (no Total Dissolved Solids, and only six common dissolved ions that were almost ubiquitous in the public NSW water quality dataset to predict sulfate at groundwater sites the model has never seen? This scikit-learn (PCA), XGBoost and SHAP project tests that question across New South Wales, then uses SHAP (beeswarm plots) to evaluate in an auditable way which factors might control sulphate levels, in mine site-adjacent areas (thus affacted by AMD possibly) vs non-mine site locations to act as a check and highlight possible differences in which elements might predict sulphate level.
 
 **23,946 samples · 7,418 site IDs · 292 spatial blocks · 1970–2014**
