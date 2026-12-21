@@ -1,0 +1,2 @@
+trial,n_estimators,learning_rate,max_depth,min_child_weight,subsample,colsample_bytree,reg_alpha,reg_lambda,gamma,mean_RMSE_mg_L,mean_MAE_mg_L,mean_R2,mean_RMSLE,sd_RMSE_mg_L,sd_MAE_mg_L,sd_R2,sd_RMSLE
+1,500,0.05,5,3,0.9,1.0,0.0,3.0,0.0,106.90806178936955,47.745959462092586,0.85493281358912,0.49391422686355213,35.96562039732105,9.881760186595528,0.046391649457537466,0.13643447964694919
